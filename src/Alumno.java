@@ -2,23 +2,22 @@ public class Alumno extends Persona {
 
     private double nota;
 
-    public Alumno(String nombre, String dni, int edad) {
+    public Alumno(String nombre, String dni, int edad, double nota) {
         super(nombre, dni, edad);
-        this.nota = 0;
-    }
-
-    public void setNota(double nota) {
-        // Redondeamos a 2 decimales al guardar
-        this.nota = Math.round(nota * 100.0) / 100.0;
+        this.nota = nota;
     }
 
     public double getNota() {
         return nota;
     }
 
+    public void setNota(double nota) {
+        this.nota = Math.round(nota * 100.0) / 100.0;
+    }
+
     @Override
     public String toString() {
-        // Mostramos la nota con 2 decimales
-        return "Alumno -> " + super.toString() + " | Nota: " + String.format("%.2f", nota);
+        return "Alumno -> " + super.toString() +
+                "\nNota: " + String.format("%.2f", nota);
     }
 }
